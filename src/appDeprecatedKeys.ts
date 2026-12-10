@@ -559,6 +559,11 @@ const appDeprecatedKeys: RawDeprecatedKeysSetting[] = [
     deprecatedKeys: [1],
   },
   {
+    id: 'com.qidian.QDReader',
+    name: '起点读书',
+    deprecatedKeys: [16],
+  },
+  {
     id: 'com.huawei.android.thememanager',
     name: '华为主题',
     deprecatedKeys: [3, 4, 5, 6],

@@ -13,12 +13,11 @@ export default defineGkdApp({
       resetMatch: 'app',
       rules: [
         {
-          matches:
-            '[text$="新版本"] +2 * >2 [id="com.qidian.QDReader:id/cancel"]',
+          matches: '[text$="新版本"] +2 * >2 [vid="cancel"]',
           snapshotUrls: ['https://i.gkd.li/i/12641026'],
         },
         {
-          matches: '[id="com.qidian.QDReader:id/upgrade_dialog_close_btn"]',
+          matches: '[vid="upgrade_dialog_close_btn"]',
           snapshotUrls: ['https://i.gkd.li/i/13116821'],
         },
       ],
@@ -29,8 +28,7 @@ export default defineGkdApp({
       fastQuery: true,
       actionMaximum: 1,
       resetMatch: 'app',
-      rules:
-        '[id="com.qidian.QDReader:id/btnEnterTeen"] + [id="com.qidian.QDReader:id/btnCancel"]',
+      rules: '[vid="btnEnterTeen"] + [vid="btnCancel"]',
       snapshotUrls: [
         'https://i.gkd.li/i/12640241',
         'https://i.gkd.li/i/12709168',
@@ -42,12 +40,10 @@ export default defineGkdApp({
       name: '全屏广告-活动弹窗',
       activityIds: [
         'com.qidian.QDReader.ui.activity.MainGroupActivity',
-        'com.tencent.mm.plugin.webview.ui.tools.SDKOAuthUI',
         'com.qidian.QDReader.framework.widget.dialog.judian',
         'com.qidian.QDReader.ui.activity.BookLastPageNewActivity',
       ],
-      rules:
-        '[id="com.qidian.QDReader:id/imgBKT"] + [id="com.qidian.QDReader:id/imgClose"]',
+      rules: '[vid="imgBKT"] + [vid="imgClose"]',
       snapshotUrls: [
         'https://i.gkd.li/i/12640195',
         'https://i.gkd.li/i/12640158',
@@ -63,7 +59,7 @@ export default defineGkdApp({
       actionMaximum: 1,
       resetMatch: 'app',
       fastQuery: true,
-      rules: '@[id="com.qidian.QDReader:id/ivClose"] + [text^="开启推送"]',
+      rules: '@[vid="ivClose"] + [text^="开启推送"]',
       snapshotUrls: 'https://i.gkd.li/i/12640242',
     },
     {
@@ -75,16 +71,14 @@ export default defineGkdApp({
           name: '书架页面右侧悬浮广告',
           activityIds: 'com.qidian.QDReader.ui.activity.MainGroupActivity',
           fastQuery: true,
-          matches:
-            '[id="com.qidian.QDReader:id/ivAd"] + [id="com.qidian.QDReader:id/ivAdClose"]',
+          matches: '[vid="ivAd"] + [vid="ivAdClose"]',
           snapshotUrls: 'https://i.gkd.li/i/12717032',
         },
         {
           key: 1,
           name: '详情页右侧悬浮广告',
           activityIds: 'com.qidian.QDReader.ui.activity.QDBookDetailActivity',
-          matches:
-            '[id="com.qidian.QDReader:id/floatingView"] + [id="com.qidian.QDReader:id/ivAdClose"]',
+          matches: '[vid="floatingView"] + [vid="ivAdClose"]',
           snapshotUrls: 'https://i.gkd.li/i/13459031',
         },
       ],
@@ -125,8 +119,7 @@ export default defineGkdApp({
         {
           activityIds:
             'com.qidian.QDReader.ui.activity.hongbao_square.NewHongBaoSquareActivity',
-          matches:
-            '[id="com.qidian.QDReader:id/rootView"] > [id="com.qidian.QDReader:id/btnHongbaoClose"]',
+          matches: '[vid="rootView"] > [vid="btnHongbaoClose"]',
           snapshotUrls: 'https://i.gkd.li/i/13918466',
         },
       ],
@@ -166,7 +159,7 @@ export default defineGkdApp({
           name: '关闭广告-老版倒计时广告-触发',
           key: 0,
           anyMatches: [
-            '@TextView + TextView[text~="已观看视频\\\\d{2}秒，可获得奖励"]',
+            '@TextView + TextView[text~="已观看视频\\\\d{1,3}秒，可获得奖励"]',
           ],
           activityIds: ['com.qq.e.tg.RewardvideoPortraitADActivity'],
         },
@@ -192,7 +185,7 @@ export default defineGkdApp({
       rules: [
         {
           matches: ['@TextView[text="马上抢"]'],
-          quickFind: true,
+          fastQuery: true,
           activityIds: ['com.qidian.QDReader.ui.activity.QDReaderActivity'],
         },
       ],
@@ -204,7 +197,7 @@ export default defineGkdApp({
       rules: [
         {
           matches: ['@TextView[text="立即领取"]'],
-          quickFind: true,
+          fastQuery: true,
           activityIds: ['com.qidian.QDReader.ui.activity.QDReaderActivity'],
         },
       ],
@@ -227,7 +220,6 @@ export default defineGkdApp({
       key: 21,
       name: '功能类-首页-抽奖-自动抽奖',
       desc: '首页抽奖自动抽奖',
-      enable: true,
       activityIds: [
         'com.qidian.QDReader.ui.activity.QDBrowserActivity',
         'com.qidian.QDReader.ui.activity.SplashActivity',
@@ -258,7 +250,6 @@ export default defineGkdApp({
       key: 22,
       name: '功能类-签到-领福利-自动看视频',
       desc: '自动看视频',
-      enable: true,
       rules: [
         {
           name: '点击签到',
@@ -290,7 +281,6 @@ export default defineGkdApp({
       key: 23,
       name: '功能类-新版本广告',
       desc: '安卓默认api接口找不到详细文本',
-      enable: true,
       rules: [
         {
           name: '点击领取',
@@ -315,7 +305,6 @@ export default defineGkdApp({
       key: 24,
       name: '功能类-跳转微信',
       desc: '需要跳转到微信观看',
-      enable: true,
       rules: [
         {
           name: '点击关闭广告',
@@ -339,7 +328,6 @@ export default defineGkdApp({
     {
       key: 25,
       name: '功能类-奖励已领取',
-      desc: '',
       enable: false,
       rules: [
         {
@@ -384,7 +372,6 @@ export default defineGkdApp({
       name: '功能类-新版承接旧版奖励领取点击',
       desc: '文本格式：恭喜获得奖励',
       enable: false,
-      snapshotUrls: 'https://i.gkd.li/i/28436078',
       rules: [
         {
           name: '点击领取奖励',

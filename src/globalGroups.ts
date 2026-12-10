@@ -100,4 +100,27 @@ export default defineGkdGlobalGroups([
         [...appList.yongWhiteListAppIDs].map((id) => ({ id, enable: true })),
       ),
   },
+  {
+    key: 3,
+    name: '系统权限弹窗-起点读书',
+    desc: '看视频奖励流程结束后,起点读书触发的系统授权弹窗,等待16秒后点击取消',
+    matchAnyApp: false,
+    fastQuery: true,
+    actionMaximum: 1,
+    resetMatch: 'activity',
+    rules: [
+      {
+        key: 0,
+        // actionDelay 语义: 查询到节点 -> 等待16s -> 再次查询到节点才执行点击
+        // (奖励视频流程停留时间不足时提前点取消可能不计奖励)
+        actionDelay: 16000,
+        matches: ['[text*="起点读书"]', '@[id="android:id/button2"]'],
+        // TODO: 真机开 GKD 调试 -> i.gkd.li 抓现场快照回填 snapshotUrls,
+        // 并按实际 activityId/按钮文案进一步收窄匹配
+        // snapshotUrls: ['https://i.gkd.li/i/<待补>'],
+      },
+    ],
+    // apps 显式列出该包 => 全局规则只在它前台时参与, 且不依赖 matchSystemApp
+    apps: [{ id: 'com.android.permissioncontroller' }],
+  },
 ]);
